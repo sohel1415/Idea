@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FitTrack Pro Design System - Bold & Energetic Theme */
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Electric Orange - Primary Action Color */
+    --primary: 16 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Deep Blue - Secondary & Trust */
+    --secondary: 210 60% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Soft gray for muted elements */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Energetic Teal - Accent & Success */
+    --accent: 165 100% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 165 100% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 100% 50%;
+    --warning-foreground: 220 20% 10%;
+
+    --border: 220 14% 90%;
+    --input: 220 14% 90%;
+    --ring: 16 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Fitness-specific tokens */
+    --energy-gradient: linear-gradient(135deg, hsl(16, 100%, 60%) 0%, hsl(35, 100%, 55%) 100%);
+    --calm-gradient: linear-gradient(135deg, hsl(210, 60%, 25%) 0%, hsl(210, 60%, 35%) 100%);
+    --vitality-gradient: linear-gradient(135deg, hsl(165, 100%, 42%) 0%, hsl(180, 100%, 45%) 100%);
+
+    /* Sidebar tokens */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 20% 10%;
+    --sidebar-primary: 16 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 220 20% 10%;
+    --sidebar-border: 220 14% 90%;
+    --sidebar-ring: 16 100% 60%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Electric Orange - Stays vibrant in dark mode */
+    --primary: 16 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Deep Blue - Lighter in dark mode */
+    --secondary: 210 50% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    /* Energetic Teal */
+    --accent: 165 100% 45%;
+    --accent-foreground: 220 20% 8%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 165 100% 45%;
+    --success-foreground: 220 20% 8%;
+
+    --warning: 45 100% 55%;
+    --warning-foreground: 220 20% 10%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 16 100% 55%;
+
+    /* Sidebar dark tokens */
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 16 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 16 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Mobile-first responsive text */
+  html {
+    font-size: 16px;
+  }
+}
+
+@layer utilities {
+  /* Energy gradient backgrounds */
+  .bg-energy-gradient {
+    background: var(--energy-gradient);
+  }
+
+  .bg-calm-gradient {
+    background: var(--calm-gradient);
+  }
+
+  .bg-vitality-gradient {
+    background: var(--vitality-gradient);
+  }
+
+  /* Glassmorphism effect */
+  .glass {
+    @apply bg-card/80 backdrop-blur-lg border border-border/50;
+  }
+
+  /* Safe area padding for mobile */
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 1rem);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 1rem);
+  }
+
+  /* Fitness card hover effect */
+  .fitness-card {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* Timer circle animation */
+  .timer-ring {
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
+
+/* PWA install banner styles */
+.pwa-install-prompt {
+  @apply fixed bottom-0 left-0 right-0 p-4 bg-card border-t border-border safe-bottom z-50;
+}
